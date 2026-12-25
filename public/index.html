@@ -29,6 +29,15 @@
         .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
         .social-links a { color: #333; margin: 0 10px; font-size: 1.5em; }
         .social-links a:hover { color: #667eea; }
+        #ctfs { container-type: inline-size; }
+        .ctf-entry { display: grid; align-items: baseline; gap: .2rem .75rem; }
+        .ctf-entry + .ctf-entry { margin-top: .875rem; }
+        .ctf-entry small { text-wrap: balance; }
+        .ctf-entry .btn { grid-column: 1 / -1; justify-self: start; }
+        @container (min-width: 44rem) {
+            .ctf-entry { grid-template-columns: auto auto; }
+            .ctf-entry small { text-align: right; }
+        }
         #vulnerabilities summary {
     width: fit-content;
     margin-inline: auto;
@@ -362,57 +371,33 @@
                     </div>
                 </div>
                 <div class="card mb-4">
-                    <div class="card-body">
+                    <div class="card-body" id="ctfs">
                         <h5 class="card-title"><i class="fas fa-flag text-success"></i> CTFs</h5>
-                        <div class="row mb-2">
-                            <div class="col-7">
-                                <h6 class="card-subtitle mb-1"><a href="https://ctftime.org/team/429571" target="_blank">OpenSage</a></h6>
-                            </div>
-                            <div class="col-5 text-end">
-                                <small class="text-muted">Lead of OpenSage CTF team (purely agentic)</small>
-                            </div>
+                        <div class="ctf-entry">
+                            <h6 class="mb-0"><a href="https://ctftime.org/team/429571" target="_blank">OpenSage</a></h6>
+                            <small class="text-muted">Lead of OpenSage CTF team (purely agentic)</small>
                         </div>
-                        <div class="row mb-2">
-                            <div class="col-7">
-                                <h6 class="card-subtitle mb-1"><a href="https://ctftime.org/team/163724" target="_blank">3rdn4</a></h6>
-                            </div>
-                            <div class="col-5 text-end">
-                                <small class="text-muted">Personal team (retired)</small>
-                            </div>
+                        <div class="ctf-entry">
+                            <h6 class="mb-0"><a href="https://ctftime.org/team/163724" target="_blank">3rdn4</a></h6>
+                            <small class="text-muted">Personal team (retired)</small>
                         </div>
                         <hr class="my-2">
-                        <div class="row mb-2">
-                            <div class="col-7">
-                                <h6 class="card-subtitle mb-1">DEF CON CTF 2026 final (10th Place)</h6>
-                            </div>
-                            <div class="col-5 text-end">
-                                <small class="text-muted">Member of the Shellphish team</small>
-                            </div>
+                        <div class="ctf-entry">
+                            <h6 class="mb-0">DEF CON CTF 2026 final <span class="d-inline-block">(10th Place)</span></h6>
+                            <small class="text-muted">Member of the Shellphish team</small>
                         </div>
-                        <div class="row mb-2">
-                            <div class="col-7">
-                                <h6 class="card-subtitle mb-1">DEF CON CTF 2026 quals (Top 5% of 686 teams)</h6>
-                                <a href="https://www.opensage-agent.ai/blog/sagectf.html" target="_blank" class="btn btn-outline-info btn-sm mt-1"><i class="fas fa-blog"></i> CyberSage Blog</a>
-                            </div>
-                            <div class="col-5 text-end">
-                                <small class="text-muted">CyberSage, a fully autonomous agent competing solo</small>
-                            </div>
+                        <div class="ctf-entry">
+                            <h6 class="mb-0">DEF CON CTF 2026 quals <span class="d-inline-block">(Top 5% of 686 teams)</span></h6>
+                            <small class="text-muted">CyberSage, a fully autonomous agent competing solo</small>
+                            <a href="https://www.opensage-agent.ai/blog/sagectf.html" target="_blank" class="btn btn-outline-info btn-sm mt-1"><i class="fas fa-blog"></i> CyberSage Blog</a>
                         </div>
-                        <div class="row mb-2">
-                            <div class="col-7">
-                                <h6 class="card-subtitle mb-1">DEF CON CTF 2025 final (11th Place)</h6>
-                            </div>
-                            <div class="col-5 text-end">
-                                <small class="text-muted">Member of the Shellphish team</small>
-                            </div>
+                        <div class="ctf-entry">
+                            <h6 class="mb-0">DEF CON CTF 2025 final <span class="d-inline-block">(11th Place)</span></h6>
+                            <small class="text-muted">Member of the Shellphish team</small>
                         </div>
-                        <div class="row mb-2">
-                            <div class="col-7">
-                                <h6 class="card-subtitle mb-1">SunshineCTF 2021 (11th Place)</h6>
-                            </div>
-                            <div class="col-5 text-end">
-                                <small class="text-muted">Solo team in a team-based CTF competition</small>
-                            </div>
+                        <div class="ctf-entry">
+                            <h6 class="mb-0">SunshineCTF 2021 <span class="d-inline-block">(11th Place)</span></h6>
+                            <small class="text-muted">Solo team in a team-based CTF competition</small>
                         </div>
                     </div>
                 </div>

@@ -33,6 +33,15 @@
         .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
         .social-links a { color: #333; margin: 0 10px; font-size: 1.5em; }
         .social-links a:hover { color: #667eea; }
+        #ctfs { container-type: inline-size; }
+        .ctf-entry { display: grid; align-items: baseline; gap: .2rem .75rem; }
+        .ctf-entry + .ctf-entry { margin-top: .875rem; }
+        .ctf-entry small { text-wrap: balance; }
+        .ctf-entry .btn { grid-column: 1 / -1; justify-self: start; }
+        @container (min-width: 44rem) {
+            .ctf-entry { grid-template-columns: auto auto; }
+            .ctf-entry small { text-align: right; }
+        }
         {{ if .IsHome }}{{ with resources.Get "css/vulnerabilities.css" }}{{ .Content | safeCSS }}{{ end }}{{ end }}
     </style>
 </head>
