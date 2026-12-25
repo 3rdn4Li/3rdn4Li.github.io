@@ -1,3 +1,32 @@
+#vulnerabilities summary {
+    width: fit-content;
+    margin-inline: auto;
+    list-style: none;
+    cursor: pointer;
+    border-radius: .4rem;
+}
+#vulnerabilities summary::-webkit-details-marker { display: none; }
+#vulnerabilities summary:focus-visible { outline: 2px solid #2856b2; outline-offset: .5rem; }
+#vulnerabilities summary:hover h2 { color: #2856b2; }
+#vulnerabilities .disclosure-counts {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    margin-top: .75rem;
+    color: #2856b2;
+}
+#vulnerabilities .disclosure-counts::after {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: translateY(-.12rem) rotate(45deg);
+}
+#vulnerabilities details[open] summary { margin-bottom: 2rem; }
+#vulnerabilities details[open] .disclosure-counts::after {
+    transform: translateY(.12rem) rotate(225deg);
+}
 #vulnerabilities .record-count {
     font-size: 1rem;
     font-weight: 400;

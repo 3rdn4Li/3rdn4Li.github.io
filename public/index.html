@@ -29,7 +29,36 @@
         .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
         .social-links a { color: #333; margin: 0 10px; font-size: 1.5em; }
         .social-links a:hover { color: #667eea; }
-        #vulnerabilities .record-count {
+        #vulnerabilities summary {
+    width: fit-content;
+    margin-inline: auto;
+    list-style: none;
+    cursor: pointer;
+    border-radius: .4rem;
+}
+#vulnerabilities summary::-webkit-details-marker { display: none; }
+#vulnerabilities summary:focus-visible { outline: 2px solid #2856b2; outline-offset: .5rem; }
+#vulnerabilities summary:hover h2 { color: #2856b2; }
+#vulnerabilities .disclosure-counts {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    margin-top: .75rem;
+    color: #2856b2;
+}
+#vulnerabilities .disclosure-counts::after {
+    content: "";
+    width: .55rem;
+    height: .55rem;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    transform: translateY(-.12rem) rotate(45deg);
+}
+#vulnerabilities details[open] summary { margin-bottom: 2rem; }
+#vulnerabilities details[open] .disclosure-counts::after {
+    transform: translateY(.12rem) rotate(225deg);
+}
+#vulnerabilities .record-count {
     font-size: 1rem;
     font-weight: 400;
     color: #586374;
@@ -603,9 +632,12 @@
 </section>
 <section class="section" id="vulnerabilities" aria-labelledby="vulnerabilities-title">
     <div class="container">
-        <h2 class="text-center mb-5" id="vulnerabilities-title">Selected Vulnerabilities</h2>
         <div class="row">
-            <div class="col-xl-10 mx-auto">
+            <details class="col-xl-10 mx-auto">
+                <summary class="text-center">
+                    <h2 class="mb-0" id="vulnerabilities-title">Selected Vulnerabilities</h2>
+                    <span class="disclosure-counts">10 CVEs · 18 GHSAs</span>
+                </summary>
                     <h3 class="h5 mb-3" id="cve-records">CVE Records <span class="record-count">(10)</span></h3>
                     <div class="disclosure-table">
                         <table class="table align-middle mb-0" aria-labelledby="cve-records">
@@ -1062,10 +1094,15 @@
                     <p class="mb-1">Stars and install counts are from December 2026. npm downloads cover December 2025 through November 2026. Project use does not imply exposure to a vulnerability.</p>
                     <p class="mb-0">Scores come from the linked advisories or CVE records. A dash indicates that the advisory lists no CVSS score.</p>
                 </div>
-            </div>
+            </details>
         </div>
     </div>
 </section>
+<script>
+    document.querySelector('nav a[href$="#vulnerabilities"]')?.addEventListener('click', () => {
+        document.querySelector('#vulnerabilities details').open = true;
+    });
+</script>
 
 
 

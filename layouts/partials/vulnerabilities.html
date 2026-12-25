@@ -1,9 +1,12 @@
 <section class="section" id="vulnerabilities" aria-labelledby="vulnerabilities-title">
     <div class="container">
-        <h2 class="text-center mb-5" id="vulnerabilities-title">Selected Vulnerabilities</h2>
         <div class="row">
-            <div class="col-xl-10 mx-auto">
+            <details class="col-xl-10 mx-auto">
                 {{- $records := hugo.Data.vulnerabilities }}
+                <summary class="text-center">
+                    <h2 class="mb-0" id="vulnerabilities-title">Selected Vulnerabilities</h2>
+                    <span class="disclosure-counts">{{ len $records.cve }} CVEs · {{ len $records.ghsa }} GHSAs</span>
+                </summary>
                 {{- range slice "cve" "ghsa" }}
                     {{- $group := . }}
                     {{- $rows := index $records $group }}
@@ -63,7 +66,12 @@
                     <p class="mb-1">Stars and install counts are from December 2026. npm downloads cover December 2025 through November 2026. Project use does not imply exposure to a vulnerability.</p>
                     <p class="mb-0">Scores come from the linked advisories or CVE records. A dash indicates that the advisory lists no CVSS score.</p>
                 </div>
-            </div>
+            </details>
         </div>
     </div>
 </section>
+<script>
+    document.querySelector('nav a[href$="#vulnerabilities"]')?.addEventListener('click', () => {
+        document.querySelector('#vulnerabilities details').open = true;
+    });
+</script>
