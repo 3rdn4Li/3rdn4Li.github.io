@@ -74,7 +74,6 @@
       "container",
       "critical",
       "d-flex",
-      "d-lg-none",
       "disclosure-table",
       "display-4",
       "fa-3x",
@@ -133,6 +132,7 @@
       "navbar-toggler-icon",
       "position-relative",
       "py-4",
+      "reach",
       "record-count",
       "reference",
       "rounded",
@@ -154,6 +154,7 @@
       "text-warning",
       "text-white",
       "timeline",
+      "vendor-rating",
       "visually-hidden"
     ],
     "ids": [

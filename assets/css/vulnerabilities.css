@@ -27,11 +27,30 @@
 .disclosure-table a { text-decoration: none; color: #2856b2; }
 .disclosure-table .project a { color: inherit; }
 .disclosure-table a:is(:hover, :focus-visible) { text-decoration: underline; }
+.disclosure-table .stars,
+.disclosure-table .project .reach {
+    color: #586374;
+    font-size: .825rem;
+    font-weight: 400;
+}
+.disclosure-table .stars {
+    display: inline-block;
+    white-space: nowrap;
+    margin-left: .4rem;
+}
+.disclosure-table .project .reach {
+    display: block;
+    width: fit-content;
+    line-height: 1.4;
+    margin-top: .15rem;
+    color: #365985;
+}
 .disclosure-table .identifier {
     font: .9rem var(--bs-font-monospace);
     white-space: nowrap;
 }
-.disclosure-table .score small { color: #586374; }
+.disclosure-table td small { color: #586374; }
+.disclosure-table .vendor-rating { display: block; margin-left: .95rem; }
 .disclosure-table .severity::before {
     content: "";
     display: inline-block;
@@ -48,9 +67,10 @@
 
 @media (min-width: 992px) {
     .disclosure-table table { table-layout: fixed; }
-    .disclosure-table thead th:nth-child(1) { width: 19%; }
+    .disclosure-table thead th:nth-child(1) { width: 31%; }
     .disclosure-table thead th:nth-child(2) { width: 23%; }
-    .disclosure-table thead th:nth-child(4) { width: 16%; }
+    .disclosure-table thead th:nth-child(3) { width: 17%; }
+    .disclosure-table thead th:nth-child(4) { width: 17%; }
 }
 
 @media (max-width: 991.98px) {
@@ -64,11 +84,11 @@
     .disclosure-table tbody { display: block; }
     .disclosure-table tbody tr {
         display: grid;
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: 1fr auto;
         grid-template-areas:
-            "project project reference"
-            "id id id"
-            "severity score stars";
+            "project reference"
+            "id id"
+            "severity score";
         gap: .35rem .75rem;
         padding: 1rem;
         font-size: .875rem;
@@ -77,8 +97,7 @@
     .disclosure-table .table > tbody > tr > * { padding: 0; border: 0; }
     .disclosure-table .project { grid-area: project; font-size: 1rem; }
     .disclosure-table .identifier { grid-area: id; }
-    .disclosure-table .reference { grid-area: reference; }
+    .disclosure-table .reference { grid-area: reference; align-self: start; }
     .disclosure-table .severity { grid-area: severity; }
     .disclosure-table .score { grid-area: score; }
-    .disclosure-table .stars { grid-area: stars; color: #586374; }
 }

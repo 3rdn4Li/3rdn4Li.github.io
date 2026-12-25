@@ -17,7 +17,6 @@
                                     <th scope="col">{{ upper $group }} ID</th>
                                     <th scope="col">Severity</th>
                                     <th scope="col">Score</th>
-                                    <th scope="col" class="text-end">GitHub stars</th>
                                     <th scope="col" class="text-end">Reference</th>
                                 </tr>
                             </thead>
@@ -27,7 +26,14 @@
                                     {{- $ref := .reference | default (printf "%s/security/advisories/%s" $repo .id) }}
                                     {{- $label := cond (in $ref "/issues/") "Issue" "Advisory" }}
                                     <tr>
-                                        <th scope="row" class="project"><a href="{{ $repo }}">{{ .project }}</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="{{ $repo }}">{{ .project }}</a>
+                                            {{- if .reach }}
+                                                <a class="reach" href="{{ .source }}">{{ .reach }}<span aria-hidden="true"> ↗</span></a>
+                                            {{- else if ge .stars 1000 }}
+                                                <span class="stars"><span aria-hidden="true">★</span> {{ lang.FormatNumber 0 .stars }}<span class="visually-hidden"> GitHub stars</span></span>
+                                            {{- end }}
+                                        </th>
                                         <td class="identifier">
                                             {{- if eq $group "cve" }}
                                                 <a href="https://www.cve.org/CVERecord?id={{ .id }}">{{ .id }}</a>
@@ -35,7 +41,10 @@
                                                 {{ .id }}
                                             {{- end }}
                                         </td>
-                                        <td class="severity {{ lower .severity }}">{{ .severity }}</td>
+                                        <td class="severity {{ lower .severity }}">
+                                            {{- .severity }}{{ with .severity_source }} <small>({{ . }})</small>{{ end }}
+                                            {{- with .vendor_rating }}<small class="vendor-rating">{{ . }}</small>{{ end }}
+                                        </td>
                                         <td class="score">
                                             {{- if isset . "score" }}
                                                 {{ printf "%.1f" (float .score) }} <small>(CVSS {{ .cvss }})</small>
@@ -43,7 +52,6 @@
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                             {{- end }}
                                         </td>
-                                        <td class="stars text-end">{{ lang.FormatNumber 0 .stars }}<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="{{ $ref }}" aria-label="{{ $label }} for {{ .id }}">{{ $label }}</a></td>
                                     </tr>
                                 {{- end }}
@@ -51,7 +59,10 @@
                         </table>
                     </div>
                 {{- end }}
-                <p class="small text-muted mt-3 mb-0">Scores come from the linked advisories or CVE records. A dash indicates that the advisory lists no CVSS score. GitHub stars are from December 2026.</p>
+                <div class="small text-muted mt-3">
+                    <p class="mb-1">Stars and install counts are from December 2026. npm downloads cover December 2025 through November 2026. Project use does not imply exposure to a vulnerability.</p>
+                    <p class="mb-0">Scores come from the linked advisories or CVE records. A dash indicates that the advisory lists no CVSS score.</p>
+                </div>
             </div>
         </div>
     </div>

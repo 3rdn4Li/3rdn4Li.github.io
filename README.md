@@ -59,7 +59,8 @@ Edit `data/vulnerabilities.yaml` to update [Selected Vulnerabilities](https://3r
 Confirm that each advisory is accessible while signed out and publicly credits Hongwei Li or `3rdn4Li`.
 List each finding once. When its CVE record is published, move the entry from `ghsa` to `cve` and keep the advisory as its reference.
 Use the published score and its CVSS version together. Omit both when the advisory gives only a severity.
-Update the date in `layouts/partials/vulnerabilities.html` when refreshing the star counts.
+Show `stars` beside the project name for counts of at least 1,000. For smaller projects, replace the count with a short `reach` statement and a public `source` URL that supports it.
+Keep project adoption separate from any claims of exposure. Update the dates in `layouts/partials/vulnerabilities.html` when refreshing the metrics.
 
 ### Personal Information
 Edit `content/authors/admin/_index.md` to update your personal information, including:

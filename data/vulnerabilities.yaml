@@ -1,5 +1,6 @@
 # Public, credited disclosures only. List each finding in one group.
 # For CVEs, link the project advisory and use the score for the indicated CVSS version.
+# Use a sourced description of project reach in place of small star counts.
 cve:
   - project: SiYuan
     repo: siyuan-note/siyuan
@@ -73,6 +74,16 @@ cve:
     cvss: "3.1"
     stars: 3917
     reference: https://github.com/pgadmin-org/pgadmin4/issues/10961
+  - project: V8
+    repo: v8/v8
+    id: CVE-2026-95342
+    severity: Medium
+    severity_source: CISA
+    vendor_rating: Low (Chrome)
+    score: 4.3
+    cvss: "3.1"
+    stars: 25386
+    reference: https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0856730748.html
 
 # A missing score means the project published a severity only.
 ghsa:
@@ -89,14 +100,16 @@ ghsa:
     severity: Critical
     score: 9.6
     cvss: "3.1"
-    stars: 125
+    reach: Built for CERN’s LHCb experiment
+    source: https://diracgrid.org/dirac.html
   - project: Yamcs
     repo: yamcs/yamcs
     id: GHSA-q48q-3338-9mwh
     severity: Critical
     score: 9.1
     cvss: "3.1"
-    stars: 328
+    reach: Used by NASA and ESA
+    source: https://yamcs.org/about
   - project: Skipper
     repo: zalando/skipper
     id: GHSA-83wp-5v95-447v
@@ -110,7 +123,8 @@ ghsa:
     severity: High
     score: 8.1
     cvss: "3.1"
-    stars: 792
+    reach: Part of Google’s OSDFIR toolkit
+    source: https://google.github.io/osdfir-infrastructure/
   - project: Authorizer
     repo: authorizerdev/authorizer
     id: GHSA-f9fw-76m6-wc75
@@ -124,7 +138,8 @@ ghsa:
     severity: High
     score: 7.5
     cvss: "3.1"
-    stars: 11
+    reach: 319,112 npm downloads
+    source: https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/get-ip-range
   - project: Feathers
     repo: feathersjs/feathers
     id: GHSA-j6p3-673h-78h2
@@ -139,12 +154,14 @@ ghsa:
     repo: robo-code/robocode
     id: GHSA-h2ch-39mm-r68h
     severity: High
-    stars: 818
+    reach: Irish college competitions since 2003
+    source: https://tus.ie/gamesfleadh/robocode/
   - project: php-heic-to-jpg
     repo: MaestroError/php-heic-to-jpg
     id: GHSA-v7pw-9pvp-gcvh
     severity: High
-    stars: 183
+    reach: 1.5M+ installs on Packagist
+    source: https://packagist.org/packages/maestroerror/php-heic-to-jpg
   - project: Thymeleaf
     repo: thymeleaf/thymeleaf
     id: GHSA-fhmg-2q5h-6v7w
@@ -158,7 +175,8 @@ ghsa:
     severity: Medium
     score: 5.5
     cvss: "3.1"
-    stars: 170
+    reach: Official app for blink(1) USB lights
+    source: https://blink1.thingm.com/blink1control/
   - project: OpenNext AWS
     repo: opennextjs/opennextjs-aws
     id: GHSA-8f58-wxq6-6974
@@ -170,19 +188,23 @@ ghsa:
     repo: thorsten/phpMyFAQ
     id: GHSA-4r7w-68p9-fv43
     severity: Medium
-    stars: 622
+    reach: Used by Italy’s National Research Council
+    source: https://phpmyfaq.de/references/
   - project: jjson
     repo: grobmeier/jjson
     id: GHSA-ch67-w22w-38gv
     severity: Medium
-    stars: 14
+    reach: JSON binding for Spring MVC and Jakarta REST
+    source: https://github.com/grobmeier/jjson#generated-readers
   - project: Kubean
     repo: kubean-io/kubean
     id: GHSA-8x93-pcq3-j5v8
     severity: Low
-    stars: 538
+    reach: CNCF Sandbox project
+    source: https://www.cncf.io/projects/kubean/
   - project: StableLib
     repo: StableLib/stablelib
     id: GHSA-mrrp-jpmg-q9vc
     severity: Low
-    stars: 222
+    reach: 159,921 npm downloads of @stablelib/cbor
+    source: https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/@stablelib/cbor

@@ -58,11 +58,30 @@
 .disclosure-table a { text-decoration: none; color: #2856b2; }
 .disclosure-table .project a { color: inherit; }
 .disclosure-table a:is(:hover, :focus-visible) { text-decoration: underline; }
+.disclosure-table .stars,
+.disclosure-table .project .reach {
+    color: #586374;
+    font-size: .825rem;
+    font-weight: 400;
+}
+.disclosure-table .stars {
+    display: inline-block;
+    white-space: nowrap;
+    margin-left: .4rem;
+}
+.disclosure-table .project .reach {
+    display: block;
+    width: fit-content;
+    line-height: 1.4;
+    margin-top: .15rem;
+    color: #365985;
+}
 .disclosure-table .identifier {
     font: .9rem var(--bs-font-monospace);
     white-space: nowrap;
 }
-.disclosure-table .score small { color: #586374; }
+.disclosure-table td small { color: #586374; }
+.disclosure-table .vendor-rating { display: block; margin-left: .95rem; }
 .disclosure-table .severity::before {
     content: "";
     display: inline-block;
@@ -79,9 +98,10 @@
 
 @media (min-width: 992px) {
     .disclosure-table table { table-layout: fixed; }
-    .disclosure-table thead th:nth-child(1) { width: 19%; }
+    .disclosure-table thead th:nth-child(1) { width: 31%; }
     .disclosure-table thead th:nth-child(2) { width: 23%; }
-    .disclosure-table thead th:nth-child(4) { width: 16%; }
+    .disclosure-table thead th:nth-child(3) { width: 17%; }
+    .disclosure-table thead th:nth-child(4) { width: 17%; }
 }
 
 @media (max-width: 991.98px) {
@@ -95,11 +115,11 @@
     .disclosure-table tbody { display: block; }
     .disclosure-table tbody tr {
         display: grid;
-        grid-template-columns: auto 1fr auto;
+        grid-template-columns: 1fr auto;
         grid-template-areas:
-            "project project reference"
-            "id id id"
-            "severity score stars";
+            "project reference"
+            "id id"
+            "severity score";
         gap: .35rem .75rem;
         padding: 1rem;
         font-size: .875rem;
@@ -108,10 +128,9 @@
     .disclosure-table .table > tbody > tr > * { padding: 0; border: 0; }
     .disclosure-table .project { grid-area: project; font-size: 1rem; }
     .disclosure-table .identifier { grid-area: id; }
-    .disclosure-table .reference { grid-area: reference; }
+    .disclosure-table .reference { grid-area: reference; align-self: start; }
     .disclosure-table .severity { grid-area: severity; }
     .disclosure-table .score { grid-area: score; }
-    .disclosure-table .stars { grid-area: stars; color: #586374; }
 }
 
     </style>
@@ -587,7 +606,7 @@
         <h2 class="text-center mb-5" id="vulnerabilities-title">Selected Vulnerabilities</h2>
         <div class="row">
             <div class="col-xl-10 mx-auto">
-                    <h3 class="h5 mb-3" id="cve-records">CVE Records <span class="record-count">(9)</span></h3>
+                    <h3 class="h5 mb-3" id="cve-records">CVE Records <span class="record-count">(10)</span></h3>
                     <div class="disclosure-table">
                         <table class="table align-middle mb-0" aria-labelledby="cve-records">
                             <thead>
@@ -596,118 +615,159 @@
                                     <th scope="col">CVE ID</th>
                                     <th scope="col">Severity</th>
                                     <th scope="col">Score</th>
-                                    <th scope="col" class="text-end">GitHub stars</th>
                                     <th scope="col" class="text-end">Reference</th>
                                 </tr>
                             </thead>
                             <tbody>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/siyuan-note/siyuan">SiYuan</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/siyuan-note/siyuan">SiYuan</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 47,023<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-130679">CVE-2026-130679</a>
                                         </td>
-                                        <td class="severity critical">Critical</td>
+                                        <td class="severity critical">Critical
+                                        </td>
                                         <td class="score">
                                                 9.9 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">47,023<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/siyuan-note/siyuan/security/advisories/GHSA-3qqh-fmrp-8vfq" aria-label="Advisory for CVE-2026-130679">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/siyuan-note/siyuan">SiYuan</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/siyuan-note/siyuan">SiYuan</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 47,023<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-130682">CVE-2026-130682</a>
                                         </td>
-                                        <td class="severity critical">Critical</td>
+                                        <td class="severity critical">Critical
+                                        </td>
                                         <td class="score">
                                                 9.6 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">47,023<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/siyuan-note/siyuan/security/advisories/GHSA-v92g-4rrc-c6wv" aria-label="Advisory for CVE-2026-130682">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/WWBN/AVideo">AVideo</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/WWBN/AVideo">AVideo</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 2,111<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-149411">CVE-2026-149411</a>
                                         </td>
-                                        <td class="severity critical">Critical</td>
+                                        <td class="severity critical">Critical
+                                        </td>
                                         <td class="score">
                                                 9.2 <small>(CVSS 4.0)</small>
                                         </td>
-                                        <td class="stars text-end">2,111<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/WWBN/AVideo/security/advisories/GHSA-ggfr-w8qv-5cq3" aria-label="Advisory for CVE-2026-149411">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/siyuan-note/siyuan">SiYuan</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/siyuan-note/siyuan">SiYuan</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 47,023<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-130681">CVE-2026-130681</a>
                                         </td>
-                                        <td class="severity critical">Critical</td>
+                                        <td class="severity critical">Critical
+                                        </td>
                                         <td class="score">
                                                 9.0 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">47,023<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/siyuan-note/siyuan/security/advisories/GHSA-7gj8-xf7w-hfjf" aria-label="Advisory for CVE-2026-130681">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/pgadmin-org/pgadmin4">pgAdmin 4</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/pgadmin-org/pgadmin4">pgAdmin 4</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 3,917<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-145791">CVE-2026-145791</a>
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 8.8 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">3,917<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/pgadmin-org/pgadmin4/issues/10958" aria-label="Issue for CVE-2026-145791">Issue</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/saltstack/salt">Salt</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/saltstack/salt">Salt</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 15,728<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-47811">CVE-2026-47811</a>
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 8.8 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">15,728<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/#cve-2026-47811" aria-label="Advisory for CVE-2026-47811">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/elixir-grpc/grpc">elixir-grpc</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/elixir-grpc/grpc">elixir-grpc</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 1,531<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-121808">CVE-2026-121808</a>
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 8.2 <small>(CVSS 4.0)</small>
                                         </td>
-                                        <td class="stars text-end">1,531<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/elixir-grpc/grpc/security/advisories/GHSA-xxp9-7hp4-rqwp" aria-label="Advisory for CVE-2026-121808">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/chainguard-dev/apko">apko</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/chainguard-dev/apko">apko</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 1,704<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-141356">CVE-2026-141356</a>
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 7.5 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">1,704<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/chainguard-dev/apko/security/advisories/GHSA-8w38-mp5q-mp8m" aria-label="Advisory for CVE-2026-141356">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/pgadmin-org/pgadmin4">pgAdmin 4</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/pgadmin-org/pgadmin4">pgAdmin 4</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 3,917<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 <a href="https://www.cve.org/CVERecord?id=CVE-2026-145794">CVE-2026-145794</a>
                                         </td>
-                                        <td class="severity medium">Medium</td>
+                                        <td class="severity medium">Medium
+                                        </td>
                                         <td class="score">
                                                 4.3 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">3,917<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/pgadmin-org/pgadmin4/issues/10961" aria-label="Issue for CVE-2026-145794">Issue</a></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/v8/v8">V8</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 25,386<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
+                                        <td class="identifier">
+                                                <a href="https://www.cve.org/CVERecord?id=CVE-2026-95342">CVE-2026-95342</a>
+                                        </td>
+                                        <td class="severity medium">Medium <small>(CISA)</small><small class="vendor-rating">Low (Chrome)</small>
+                                        </td>
+                                        <td class="score">
+                                                4.3 <small>(CVSS 3.1)</small>
+                                        </td>
+                                        <td class="reference text-end"><a href="https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0856730748.html" aria-label="Advisory for CVE-2026-95342">Advisory</a></td>
                                     </tr>
                             </tbody>
                         </table>
@@ -721,231 +781,287 @@
                                     <th scope="col">GHSA ID</th>
                                     <th scope="col">Severity</th>
                                     <th scope="col">Score</th>
-                                    <th scope="col" class="text-end">GitHub stars</th>
                                     <th scope="col" class="text-end">Reference</th>
                                 </tr>
                             </thead>
                             <tbody>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/MervinPraison/PraisonAI">PraisonAI</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/MervinPraison/PraisonAI">PraisonAI</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 9,312<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-9426-q567-pc36
                                         </td>
-                                        <td class="severity critical">Critical</td>
+                                        <td class="severity critical">Critical
+                                        </td>
                                         <td class="score">
                                                 9.8 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">9,312<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/MervinPraison/PraisonAI/security/advisories/GHSA-9426-q567-pc36" aria-label="Advisory for GHSA-9426-q567-pc36">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/DIRACGrid/DIRAC">DIRAC</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/DIRACGrid/DIRAC">DIRAC</a>
+                                                <a class="reach" href="https://diracgrid.org/dirac.html">Built for CERN’s LHCb experiment<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-7fw9-8x6m-w2wr
                                         </td>
-                                        <td class="severity critical">Critical</td>
+                                        <td class="severity critical">Critical
+                                        </td>
                                         <td class="score">
                                                 9.6 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">125<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/DIRACGrid/DIRAC/security/advisories/GHSA-7fw9-8x6m-w2wr" aria-label="Advisory for GHSA-7fw9-8x6m-w2wr">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/yamcs/yamcs">Yamcs</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/yamcs/yamcs">Yamcs</a>
+                                                <a class="reach" href="https://yamcs.org/about">Used by NASA and ESA<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-q48q-3338-9mwh
                                         </td>
-                                        <td class="severity critical">Critical</td>
+                                        <td class="severity critical">Critical
+                                        </td>
                                         <td class="score">
                                                 9.1 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">328<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/yamcs/yamcs/security/advisories/GHSA-q48q-3338-9mwh" aria-label="Advisory for GHSA-q48q-3338-9mwh">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/zalando/skipper">Skipper</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/zalando/skipper">Skipper</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 3,332<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-83wp-5v95-447v
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 8.8 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">3,332<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/zalando/skipper/security/advisories/GHSA-83wp-5v95-447v" aria-label="Advisory for GHSA-83wp-5v95-447v">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/RyanDFIR/unfurl">Unfurl</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/RyanDFIR/unfurl">Unfurl</a>
+                                                <a class="reach" href="https://google.github.io/osdfir-infrastructure/">Part of Google’s OSDFIR toolkit<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-x684-539w-8w6w
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 8.1 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">792<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/RyanDFIR/unfurl/security/advisories/GHSA-x684-539w-8w6w" aria-label="Advisory for GHSA-x684-539w-8w6w">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/authorizerdev/authorizer">Authorizer</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/authorizerdev/authorizer">Authorizer</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 2,116<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-f9fw-76m6-wc75
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 8.0 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">2,116<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/authorizerdev/authorizer/security/advisories/GHSA-f9fw-76m6-wc75" aria-label="Advisory for GHSA-f9fw-76m6-wc75">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/JoeScho/get-ip-range">get-ip-range</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/JoeScho/get-ip-range">get-ip-range</a>
+                                                <a class="reach" href="https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/get-ip-range">319,112 npm downloads<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-wh3x-p8pr-pfhq
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 7.5 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">11<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/JoeScho/get-ip-range/security/advisories/GHSA-wh3x-p8pr-pfhq" aria-label="Advisory for GHSA-wh3x-p8pr-pfhq">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/feathersjs/feathers">Feathers</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/feathersjs/feathers">Feathers</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 15,257<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-j6p3-673h-78h2
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                         </td>
-                                        <td class="stars text-end">15,257<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/feathersjs/feathers/security/advisories/GHSA-j6p3-673h-78h2" aria-label="Advisory for GHSA-j6p3-673h-78h2">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/koush/scrypted">Scrypted</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/koush/scrypted">Scrypted</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 6,067<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-56v8-3738-rcrj
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                         </td>
-                                        <td class="stars text-end">6,067<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/koush/scrypted/security/advisories/GHSA-56v8-3738-rcrj" aria-label="Advisory for GHSA-56v8-3738-rcrj">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/robo-code/robocode">Robocode</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/robo-code/robocode">Robocode</a>
+                                                <a class="reach" href="https://tus.ie/gamesfleadh/robocode/">Irish college competitions since 2003<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-h2ch-39mm-r68h
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                         </td>
-                                        <td class="stars text-end">818<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/robo-code/robocode/security/advisories/GHSA-h2ch-39mm-r68h" aria-label="Advisory for GHSA-h2ch-39mm-r68h">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/MaestroError/php-heic-to-jpg">php-heic-to-jpg</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/MaestroError/php-heic-to-jpg">php-heic-to-jpg</a>
+                                                <a class="reach" href="https://packagist.org/packages/maestroerror/php-heic-to-jpg">1.5M&#43; installs on Packagist<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-v7pw-9pvp-gcvh
                                         </td>
-                                        <td class="severity high">High</td>
+                                        <td class="severity high">High
+                                        </td>
                                         <td class="score">
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                         </td>
-                                        <td class="stars text-end">183<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/MaestroError/php-heic-to-jpg/security/advisories/GHSA-v7pw-9pvp-gcvh" aria-label="Advisory for GHSA-v7pw-9pvp-gcvh">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/thymeleaf/thymeleaf">Thymeleaf</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/thymeleaf/thymeleaf">Thymeleaf</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 2,984<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-fhmg-2q5h-6v7w
                                         </td>
-                                        <td class="severity medium">Medium</td>
+                                        <td class="severity medium">Medium
+                                        </td>
                                         <td class="score">
                                                 5.9 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">2,984<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/thymeleaf/thymeleaf/security/advisories/GHSA-fhmg-2q5h-6v7w" aria-label="Advisory for GHSA-fhmg-2q5h-6v7w">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/todbot/Blink1Control2">Blink1Control2</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/todbot/Blink1Control2">Blink1Control2</a>
+                                                <a class="reach" href="https://blink1.thingm.com/blink1control/">Official app for blink(1) USB lights<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-mf8f-qfh4-j24x
                                         </td>
-                                        <td class="severity medium">Medium</td>
+                                        <td class="severity medium">Medium
+                                        </td>
                                         <td class="score">
                                                 5.5 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">170<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/todbot/Blink1Control2/security/advisories/GHSA-mf8f-qfh4-j24x" aria-label="Advisory for GHSA-mf8f-qfh4-j24x">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/opennextjs/opennextjs-aws">OpenNext AWS</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/opennextjs/opennextjs-aws">OpenNext AWS</a>
+                                                <span class="stars"><span aria-hidden="true">★</span> 5,060<span class="visually-hidden"> GitHub stars</span></span>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-8f58-wxq6-6974
                                         </td>
-                                        <td class="severity medium">Medium</td>
+                                        <td class="severity medium">Medium
+                                        </td>
                                         <td class="score">
                                                 4.8 <small>(CVSS 3.1)</small>
                                         </td>
-                                        <td class="stars text-end">5,060<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/opennextjs/opennextjs-aws/security/advisories/GHSA-8f58-wxq6-6974" aria-label="Advisory for GHSA-8f58-wxq6-6974">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/thorsten/phpMyFAQ">phpMyFAQ</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/thorsten/phpMyFAQ">phpMyFAQ</a>
+                                                <a class="reach" href="https://phpmyfaq.de/references/">Used by Italy’s National Research Council<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-4r7w-68p9-fv43
                                         </td>
-                                        <td class="severity medium">Medium</td>
+                                        <td class="severity medium">Medium
+                                        </td>
                                         <td class="score">
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                         </td>
-                                        <td class="stars text-end">622<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/thorsten/phpMyFAQ/security/advisories/GHSA-4r7w-68p9-fv43" aria-label="Advisory for GHSA-4r7w-68p9-fv43">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/grobmeier/jjson">jjson</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/grobmeier/jjson">jjson</a>
+                                                <a class="reach" href="https://github.com/grobmeier/jjson#generated-readers">JSON binding for Spring MVC and Jakarta REST<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-ch67-w22w-38gv
                                         </td>
-                                        <td class="severity medium">Medium</td>
+                                        <td class="severity medium">Medium
+                                        </td>
                                         <td class="score">
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                         </td>
-                                        <td class="stars text-end">14<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/grobmeier/jjson/security/advisories/GHSA-ch67-w22w-38gv" aria-label="Advisory for GHSA-ch67-w22w-38gv">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/kubean-io/kubean">Kubean</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/kubean-io/kubean">Kubean</a>
+                                                <a class="reach" href="https://www.cncf.io/projects/kubean/">CNCF Sandbox project<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-8x93-pcq3-j5v8
                                         </td>
-                                        <td class="severity low">Low</td>
+                                        <td class="severity low">Low
+                                        </td>
                                         <td class="score">
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                         </td>
-                                        <td class="stars text-end">538<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/kubean-io/kubean/security/advisories/GHSA-8x93-pcq3-j5v8" aria-label="Advisory for GHSA-8x93-pcq3-j5v8">Advisory</a></td>
                                     </tr>
                                     <tr>
-                                        <th scope="row" class="project"><a href="https://github.com/StableLib/stablelib">StableLib</a></th>
+                                        <th scope="row" class="project">
+                                            <a href="https://github.com/StableLib/stablelib">StableLib</a>
+                                                <a class="reach" href="https://api.npmjs.org/downloads/point/2025-12-01:2026-11-30/@stablelib/cbor">159,921 npm downloads of @stablelib/cbor<span aria-hidden="true"> ↗</span></a>
+                                        </th>
                                         <td class="identifier">
                                                 GHSA-mrrp-jpmg-q9vc
                                         </td>
-                                        <td class="severity low">Low</td>
+                                        <td class="severity low">Low
+                                        </td>
                                         <td class="score">
                                                 <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
                                         </td>
-                                        <td class="stars text-end">222<span class="d-lg-none" aria-hidden="true"> ★</span></td>
                                         <td class="reference text-end"><a href="https://github.com/StableLib/stablelib/security/advisories/GHSA-mrrp-jpmg-q9vc" aria-label="Advisory for GHSA-mrrp-jpmg-q9vc">Advisory</a></td>
                                     </tr>
                             </tbody>
                         </table>
                     </div>
-                <p class="small text-muted mt-3 mb-0">Scores come from the linked advisories or CVE records. A dash indicates that the advisory lists no CVSS score. GitHub stars are from December 2026.</p>
+                <div class="small text-muted mt-3">
+                    <p class="mb-1">Stars and install counts are from December 2026. npm downloads cover December 2025 through November 2026. Project use does not imply exposure to a vulnerability.</p>
+                    <p class="mb-0">Scores come from the linked advisories or CVE records. A dash indicates that the advisory lists no CVSS score.</p>
+                </div>
             </div>
         </div>
     </div>
