@@ -33,6 +33,7 @@
         .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-bottom: 20px; }
         .social-links a { color: #333; margin: 0 10px; font-size: 1.5em; }
         .social-links a:hover { color: #667eea; }
+        {{ if .IsHome }}{{ with resources.Get "css/vulnerabilities.css" }}{{ .Content | safeCSS }}{{ end }}{{ end }}
     </style>
 </head>
 <body>
@@ -48,6 +49,7 @@
                     <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
                     <li class="nav-item"><a class="nav-link" href="#publications">Publications</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ .Site.Home.RelPermalink }}#vulnerabilities">Vulnerabilities</a></li>
                     <li class="nav-item"><a class="nav-link" href="#awards">Awards</a></li>
                 </ul>
             </div>

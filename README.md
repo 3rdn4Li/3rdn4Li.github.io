@@ -14,7 +14,7 @@ This is my personal academic website built with Hugo and the Wowchemy theme.
 
 ### Prerequisites
 
-- Hugo Extended version (v0.121.1 or later)
+- Hugo Extended (tested with v0.173.1)
 
 ### Local Development
 
@@ -27,8 +27,8 @@ cd 3rdn4Li.github.io
 2. Install Hugo (if not already installed):
 ```bash
 # Download Hugo Extended
-wget https://github.com/gohugoio/hugo/releases/download/v0.121.1/hugo_extended_0.121.1_linux-amd64.tar.gz
-tar -xzf hugo_extended_0.121.1_linux-amd64.tar.gz
+wget https://github.com/gohugoio/hugo/releases/download/v0.173.1/hugo_extended_0.173.1_linux-amd64.tar.gz
+tar -xzf hugo_extended_0.173.1_linux-amd64.tar.gz
 sudo mv hugo /usr/local/bin/
 ```
 
@@ -52,6 +52,14 @@ The built site will be in the `public/` directory.
 This site is configured for GitHub Pages deployment. Simply push to the main branch and GitHub Actions will automatically build and deploy the site.
 
 ## Customization
+
+### Selected Vulnerabilities
+
+Edit `data/vulnerabilities.yaml` to update [Selected Vulnerabilities](https://3rdn4li.github.io/#vulnerabilities).
+Confirm that each advisory is accessible while signed out and publicly credits Hongwei Li or `3rdn4Li`.
+List each finding once. When its CVE record is published, move the entry from `ghsa` to `cve` and keep the advisory as its reference.
+Use the published score and its CVSS version together. Omit both when the advisory gives only a severity.
+Update the date in `layouts/partials/vulnerabilities.html` when refreshing the star counts.
 
 ### Personal Information
 Edit `content/authors/admin/_index.md` to update your personal information, including:

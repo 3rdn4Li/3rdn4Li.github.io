@@ -1,0 +1,84 @@
+#vulnerabilities .record-count {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #586374;
+}
+.disclosure-table {
+    border: 1px solid #dee2e6;
+    border-radius: .5rem;
+    overflow: hidden;
+    font-size: .9375rem;
+    font-variant-numeric: tabular-nums;
+}
+.disclosure-table + h3 { margin-top: 2.25rem; }
+.disclosure-table .table > tbody { border-top: 0; }
+.disclosure-table thead {
+    color: #4e586b;
+    background: #f5f6fa;
+    font-size: .875rem;
+}
+.disclosure-table .table > :not(caption) > * > * {
+    padding: .8rem 1rem;
+    border-color: #e6e9ed;
+    border-width: 0 0 1px;
+}
+.disclosure-table tbody tr:last-child > * { border-bottom: 0; }
+.disclosure-table tbody tr:hover { background: #f8f9fd; }
+.disclosure-table a { text-decoration: none; color: #2856b2; }
+.disclosure-table .project a { color: inherit; }
+.disclosure-table a:is(:hover, :focus-visible) { text-decoration: underline; }
+.disclosure-table .identifier {
+    font: .9rem var(--bs-font-monospace);
+    white-space: nowrap;
+}
+.disclosure-table .score small { color: #586374; }
+.disclosure-table .severity::before {
+    content: "";
+    display: inline-block;
+    width: .5rem;
+    height: .5rem;
+    margin-right: .45rem;
+    border-radius: 50%;
+    vertical-align: .08em;
+}
+.disclosure-table .critical::before { background: #b42342; }
+.disclosure-table .high::before { background: #d8681d; }
+.disclosure-table .medium::before { background: #c49215; }
+.disclosure-table .low::before { background: #458091; }
+
+@media (min-width: 992px) {
+    .disclosure-table table { table-layout: fixed; }
+    .disclosure-table thead th:nth-child(1) { width: 19%; }
+    .disclosure-table thead th:nth-child(2) { width: 23%; }
+    .disclosure-table thead th:nth-child(4) { width: 16%; }
+}
+
+@media (max-width: 991.98px) {
+    .disclosure-table thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    .disclosure-table tbody { display: block; }
+    .disclosure-table tbody tr {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+            "project project reference"
+            "id id id"
+            "severity score stars";
+        gap: .35rem .75rem;
+        padding: 1rem;
+        font-size: .875rem;
+    }
+    .disclosure-table tr + tr { border-top: 1px solid #dee2e6; }
+    .disclosure-table .table > tbody > tr > * { padding: 0; border: 0; }
+    .disclosure-table .project { grid-area: project; font-size: 1rem; }
+    .disclosure-table .identifier { grid-area: id; }
+    .disclosure-table .reference { grid-area: reference; }
+    .disclosure-table .severity { grid-area: severity; }
+    .disclosure-table .score { grid-area: score; }
+    .disclosure-table .stars { grid-area: stars; color: #586374; }
+}

@@ -1,0 +1,58 @@
+<section class="section" id="vulnerabilities" aria-labelledby="vulnerabilities-title">
+    <div class="container">
+        <h2 class="text-center mb-5" id="vulnerabilities-title">Selected Vulnerabilities</h2>
+        <div class="row">
+            <div class="col-xl-10 mx-auto">
+                {{- $records := hugo.Data.vulnerabilities }}
+                {{- range slice "cve" "ghsa" }}
+                    {{- $group := . }}
+                    {{- $rows := index $records $group }}
+                    {{- $title := cond (eq $group "cve") "CVE Records" "GitHub Security Advisories" }}
+                    <h3 class="h5 mb-3" id="{{ $group }}-records">{{ $title }} <span class="record-count">({{ len $rows }})</span></h3>
+                    <div class="disclosure-table">
+                        <table class="table align-middle mb-0" aria-labelledby="{{ $group }}-records">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Project</th>
+                                    <th scope="col">{{ upper $group }} ID</th>
+                                    <th scope="col">Severity</th>
+                                    <th scope="col">Score</th>
+                                    <th scope="col" class="text-end">GitHub stars</th>
+                                    <th scope="col" class="text-end">Reference</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {{- range $rows }}
+                                    {{- $repo := printf "https://github.com/%s" .repo }}
+                                    {{- $ref := .reference | default (printf "%s/security/advisories/%s" $repo .id) }}
+                                    {{- $label := cond (in $ref "/issues/") "Issue" "Advisory" }}
+                                    <tr>
+                                        <th scope="row" class="project"><a href="{{ $repo }}">{{ .project }}</a></th>
+                                        <td class="identifier">
+                                            {{- if eq $group "cve" }}
+                                                <a href="https://www.cve.org/CVERecord?id={{ .id }}">{{ .id }}</a>
+                                            {{- else }}
+                                                {{ .id }}
+                                            {{- end }}
+                                        </td>
+                                        <td class="severity {{ lower .severity }}">{{ .severity }}</td>
+                                        <td class="score">
+                                            {{- if isset . "score" }}
+                                                {{ printf "%.1f" (float .score) }} <small>(CVSS {{ .cvss }})</small>
+                                            {{- else }}
+                                                <span aria-hidden="true">—</span><span class="visually-hidden">No published CVSS score</span>
+                                            {{- end }}
+                                        </td>
+                                        <td class="stars text-end">{{ lang.FormatNumber 0 .stars }}<span class="d-lg-none" aria-hidden="true"> ★</span></td>
+                                        <td class="reference text-end"><a href="{{ $ref }}" aria-label="{{ $label }} for {{ .id }}">{{ $label }}</a></td>
+                                    </tr>
+                                {{- end }}
+                            </tbody>
+                        </table>
+                    </div>
+                {{- end }}
+                <p class="small text-muted mt-3 mb-0">Scores come from the linked advisories or CVE records. A dash indicates that the advisory lists no CVSS score. GitHub stars are from December 2026.</p>
+            </div>
+        </div>
+    </div>
+</section>

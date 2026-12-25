@@ -1,0 +1,188 @@
+# Public, credited disclosures only. List each finding in one group.
+# For CVEs, link the project advisory and use the score for the indicated CVSS version.
+cve:
+  - project: SiYuan
+    repo: siyuan-note/siyuan
+    id: CVE-2026-130679
+    severity: Critical
+    score: 9.9
+    cvss: "3.1"
+    stars: 47023
+    reference: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-3qqh-fmrp-8vfq
+  - project: SiYuan
+    repo: siyuan-note/siyuan
+    id: CVE-2026-130682
+    severity: Critical
+    score: 9.6
+    cvss: "3.1"
+    stars: 47023
+    reference: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-v92g-4rrc-c6wv
+  - project: AVideo
+    repo: WWBN/AVideo
+    id: CVE-2026-149411
+    severity: Critical
+    score: 9.2
+    cvss: "4.0"
+    stars: 2111
+    reference: https://github.com/WWBN/AVideo/security/advisories/GHSA-ggfr-w8qv-5cq3
+  - project: SiYuan
+    repo: siyuan-note/siyuan
+    id: CVE-2026-130681
+    severity: Critical
+    score: 9.0
+    cvss: "3.1"
+    stars: 47023
+    reference: https://github.com/siyuan-note/siyuan/security/advisories/GHSA-7gj8-xf7w-hfjf
+  - project: pgAdmin 4
+    repo: pgadmin-org/pgadmin4
+    id: CVE-2026-145791
+    severity: High
+    score: 8.8
+    cvss: "3.1"
+    stars: 3917
+    reference: https://github.com/pgadmin-org/pgadmin4/issues/10958
+  - project: Salt
+    repo: saltstack/salt
+    id: CVE-2026-47811
+    severity: High
+    score: 8.8
+    cvss: "3.1"
+    stars: 15728
+    reference: https://saltproject.io/blog/advisory-3006-31-3007-18-3008-6/#cve-2026-47811
+  - project: elixir-grpc
+    repo: elixir-grpc/grpc
+    id: CVE-2026-121808
+    severity: High
+    score: 8.2
+    cvss: "4.0"
+    stars: 1531
+    reference: https://github.com/elixir-grpc/grpc/security/advisories/GHSA-xxp9-7hp4-rqwp
+  - project: apko
+    repo: chainguard-dev/apko
+    id: CVE-2026-141356
+    severity: High
+    score: 7.5
+    cvss: "3.1"
+    stars: 1704
+    reference: https://github.com/chainguard-dev/apko/security/advisories/GHSA-8w38-mp5q-mp8m
+  - project: pgAdmin 4
+    repo: pgadmin-org/pgadmin4
+    id: CVE-2026-145794
+    severity: Medium
+    score: 4.3
+    cvss: "3.1"
+    stars: 3917
+    reference: https://github.com/pgadmin-org/pgadmin4/issues/10961
+
+# A missing score means the project published a severity only.
+ghsa:
+  - project: PraisonAI
+    repo: MervinPraison/PraisonAI
+    id: GHSA-9426-q567-pc36
+    severity: Critical
+    score: 9.8
+    cvss: "3.1"
+    stars: 9312
+  - project: DIRAC
+    repo: DIRACGrid/DIRAC
+    id: GHSA-7fw9-8x6m-w2wr
+    severity: Critical
+    score: 9.6
+    cvss: "3.1"
+    stars: 125
+  - project: Yamcs
+    repo: yamcs/yamcs
+    id: GHSA-q48q-3338-9mwh
+    severity: Critical
+    score: 9.1
+    cvss: "3.1"
+    stars: 328
+  - project: Skipper
+    repo: zalando/skipper
+    id: GHSA-83wp-5v95-447v
+    severity: High
+    score: 8.8
+    cvss: "3.1"
+    stars: 3332
+  - project: Unfurl
+    repo: RyanDFIR/unfurl
+    id: GHSA-x684-539w-8w6w
+    severity: High
+    score: 8.1
+    cvss: "3.1"
+    stars: 792
+  - project: Authorizer
+    repo: authorizerdev/authorizer
+    id: GHSA-f9fw-76m6-wc75
+    severity: High
+    score: 8.0
+    cvss: "3.1"
+    stars: 2116
+  - project: get-ip-range
+    repo: JoeScho/get-ip-range
+    id: GHSA-wh3x-p8pr-pfhq
+    severity: High
+    score: 7.5
+    cvss: "3.1"
+    stars: 11
+  - project: Feathers
+    repo: feathersjs/feathers
+    id: GHSA-j6p3-673h-78h2
+    severity: High
+    stars: 15257
+  - project: Scrypted
+    repo: koush/scrypted
+    id: GHSA-56v8-3738-rcrj
+    severity: High
+    stars: 6067
+  - project: Robocode
+    repo: robo-code/robocode
+    id: GHSA-h2ch-39mm-r68h
+    severity: High
+    stars: 818
+  - project: php-heic-to-jpg
+    repo: MaestroError/php-heic-to-jpg
+    id: GHSA-v7pw-9pvp-gcvh
+    severity: High
+    stars: 183
+  - project: Thymeleaf
+    repo: thymeleaf/thymeleaf
+    id: GHSA-fhmg-2q5h-6v7w
+    severity: Medium
+    score: 5.9
+    cvss: "3.1"
+    stars: 2984
+  - project: Blink1Control2
+    repo: todbot/Blink1Control2
+    id: GHSA-mf8f-qfh4-j24x
+    severity: Medium
+    score: 5.5
+    cvss: "3.1"
+    stars: 170
+  - project: OpenNext AWS
+    repo: opennextjs/opennextjs-aws
+    id: GHSA-8f58-wxq6-6974
+    severity: Medium
+    score: 4.8
+    cvss: "3.1"
+    stars: 5060
+  - project: phpMyFAQ
+    repo: thorsten/phpMyFAQ
+    id: GHSA-4r7w-68p9-fv43
+    severity: Medium
+    stars: 622
+  - project: jjson
+    repo: grobmeier/jjson
+    id: GHSA-ch67-w22w-38gv
+    severity: Medium
+    stars: 14
+  - project: Kubean
+    repo: kubean-io/kubean
+    id: GHSA-8x93-pcq3-j5v8
+    severity: Low
+    stars: 538
+  - project: StableLib
+    repo: StableLib/stablelib
+    id: GHSA-mrrp-jpmg-q9vc
+    severity: Low
+    stars: 222
