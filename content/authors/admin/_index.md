@@ -190,16 +190,11 @@ awards:
 
 ## About Me
 
-Hongwei Li is a Ph.D. student at the University of California, Santa Barbara, working under the supervision of Dr. Wenbo Guo. He is a member of [Shellphish](https://shellphish.net/), a renowned cybersecurity research group, and a core member of the [ARTIPHISHELL](https://support.shellphish.net/aixcc/team/) team that competed in the DARPA AI Cyber Challenge (AIxCC).
+I am a Ph.D. student at the University of California, Santa Barbara, working under the supervision of [Dr. Wenbo Guo](https://henrygwb.github.io/).
 
-### Research Interests
+My research focuses on AI agents and LLM post-training for software security and software engineering. I develop specialized agent systems and reasoning models for real-world tasks such as vulnerability detection, patch generation, and proof-of-concept generation.
 
-My research primarily focuses on **AI for Security (AI4Sec)**, including:
-
-- **Reinforcement Learning for Collaborative Fuzzing**: Developing AI-driven approaches to improve the effectiveness of collaborative fuzzing techniques
-- **Large Language Models for Automatic Patching**: Leveraging LLMs to automatically generate and apply security patches
-- **Software Security**: Vulnerability detection, analysis, and remediation
-- **Program Analysis**: Static and dynamic analysis techniques for software security
+I am a member of [Shellphish](https://shellphish.net/), a renowned cybersecurity research group, and a core member of the [ARTIPHISHELL](https://support.shellphish.net/aixcc/team/) team that competed in the [DARPA AI Cyber Challenge (AIxCC)](https://aicyberchallenge.com/).
 
 ### Key Achievements
 
